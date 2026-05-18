@@ -1,10 +1,13 @@
 package com.hesias.data;
 
 import com.hesias.business.Book;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Component
 public class BookDataManager implements IBookDataManager {
 
     private List<Book> books = new ArrayList<>();

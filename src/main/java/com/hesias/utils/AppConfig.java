@@ -8,13 +8,13 @@ import org.springframework.context.annotation.Scope;
 
 import static org.springframework.beans.factory.config.BeanDefinition.SCOPE_PROTOTYPE;
 
-@Configuration
-public class AppConfig {
-
-    @Bean("dataManager")
-    //@Scope(SCOPE_PROTOTYPE)
-    public IBookDataManager getBookDataManager() {
-        return new BookDataManager();
-    }
-}
+//@Configuration
+//public class AppConfig {
+//
+//    @Bean("dataManager")
+//    //@Scope(SCOPE_PROTOTYPE)
+//    public IBookDataManager getBookDataManager() {
+//        return new BookDataManager();
+//    }
+//}
 
