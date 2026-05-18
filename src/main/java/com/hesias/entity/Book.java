@@ -1,4 +1,4 @@
-package com.hesias.business;
+package com.hesias.entity;
 
 public class Book {
     private String title;

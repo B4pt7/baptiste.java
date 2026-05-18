@@ -1,6 +1,6 @@
-package com.hesias.data;
+package com.hesias.repository;
 
-import com.hesias.business.Book;
+import com.hesias.entity.Book;
 
 import java.util.List;
 
