@@ -1,40 +1,50 @@
 package com.hesias;
 
 import com.hesias.entity.Book;
-import com.hesias.repository.BookDataManager;
+import com.hesias.entity.Library;
+import com.hesias.repository.BookRepository;
+import com.hesias.repository.LibraryRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
+import java.util.List;
 
 @SpringBootApplication
 public class Main implements CommandLineRunner {
 
-    private BookDataManager bookDataManager;
+    private final BookRepository bookRepository;
+    private final LibraryRepository libraryRepository;
 
-    public Main(BookDataManager bookDataManager, AnnotationConfigApplicationContext applicationContext) {
-        this.bookDataManager = bookDataManager;
+    public Main(BookRepository bookRepository, LibraryRepository libraryRepository) {
+        this.bookRepository = bookRepository;
+        this.libraryRepository = libraryRepository;
     }
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
         SpringApplication.run(Main.class, args);
     }
 
     @Override
-    public void run(String... args) throws Exception {
-        var book = new Book();
-        book.setTitle("Hesias");
+    public void run(String... args) {
+        var book1 = new Book();
+        book1.setTitle("Clean Code");
+
         var book2 = new Book();
-        book2.setTitle("Hesias2");
+        book2.setTitle("Effective Java");
 
-        var result = book.equals(book2);
-        System.out.println(book);
+        var library = new Library();
+        library.setName("City Library");
+        book1.setLibrary(library);
+        book2.setLibrary(library);
+        library.setBooks(List.of(book1, book2));
 
-        bookDataManager.addBook(book);
-        bookDataManager.addBook(book2);
-        System.out.println(bookDataManager);
-        bookDataManager.removeBook(book2);
-        System.out.println(bookDataManager);
+        libraryRepository.save(library);
+
+        System.out.println("All libraries: " + libraryRepository.findAll());
+        System.out.println("All books:     " + bookRepository.findAll());
+
+        bookRepository.delete(book2);
+        System.out.println("After deleting book2: " + bookRepository.findAll());
     }
 }
