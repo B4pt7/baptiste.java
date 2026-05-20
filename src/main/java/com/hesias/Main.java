@@ -2,8 +2,8 @@ package com.hesias;
 
 import com.hesias.entity.Book;
 import com.hesias.entity.Library;
-import com.hesias.repository.BookRepository;
-import com.hesias.repository.LibraryRepository;
+import com.hesias.service.BookService;
+import com.hesias.service.LibraryService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -13,12 +13,12 @@ import java.util.List;
 @SpringBootApplication
 public class Main implements CommandLineRunner {
 
-    private final BookRepository bookRepository;
-    private final LibraryRepository libraryRepository;
+    private final BookService bookService;
+    private final LibraryService libraryService;
 
-    public Main(BookRepository bookRepository, LibraryRepository libraryRepository) {
-        this.bookRepository = bookRepository;
-        this.libraryRepository = libraryRepository;
+    public Main(BookService bookService, LibraryService libraryService) {
+        this.bookService = bookService;
+        this.libraryService = libraryService;
     }
 
     public static void main(String[] args) {
@@ -35,16 +35,15 @@ public class Main implements CommandLineRunner {
 
         var library = new Library();
         library.setName("City Library");
-        book1.setLibrary(library);
-        book2.setLibrary(library);
         library.setBooks(List.of(book1, book2));
 
-        libraryRepository.save(library);
+        Library saved = libraryService.createLibrary(library);
 
-        System.out.println("All libraries: " + libraryRepository.findAll());
-        System.out.println("All books:     " + bookRepository.findAll());
+        System.out.println("All libraries: " + libraryService.getAllLibraries());
+        System.out.println("All books:     " + bookService.getAllBooks());
+        System.out.println("Books in library: " + libraryService.getBooksByLibrary(saved.getId()));
 
-        bookRepository.delete(book2);
-        System.out.println("After deleting book2: " + bookRepository.findAll());
+        bookService.deleteBook(book2.getId());
+        System.out.println("After deleting book2: " + bookService.getAllBooks());
     }
 }
